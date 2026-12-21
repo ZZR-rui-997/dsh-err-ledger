@@ -1,6 +1,6 @@
 {
   "name": "dsh-err-ledger",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Structured error ledger discipline: record fixable mistakes, lessons and gaps as typed entries, triage by severity, then close them in monthly reviews.",
   "type": "module",
   "license": "MIT",
