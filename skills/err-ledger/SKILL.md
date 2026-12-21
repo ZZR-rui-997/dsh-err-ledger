@@ -22,7 +22,9 @@ allowed-tools: Read, Glob, Grep
 1. **mistake**：做了错事且已确认（排错后找到根因、验收打回、用户指出）。
    格式要求：summary 一句话说现象；detail 写根因+修复方式；refs 给 `文件:行`。
 2. **gap**：发现可改进但没翻车（工具缺能力、流程有摩擦、文档缺失）。
-3. **lesson**：踩坑后提炼的可复用判据（下次遇到同类问题该怎么判）。
+3. **lesson**：踩坑后提炼的可复用判据（下次遇到同类问题该怎么判）。录入门槛=
+   有证据，不是有覆盖（2026-12-20 吸收自 teach："Coverage is not learning. Wait
+   for evidence."——学过≠学会，须经一次真实使用或复现才算证据）。
 
 **不记**：未确认的猜测（先排查，确认了再记）；用户已明确不修的偏好；
 同一坑的重复记录（先 query 看有没有同 area 同 summary 的 open 条目，有就在
@@ -41,7 +43,7 @@ resolve 备注里补充观察，不新增）。
 ## 三、字段口径
 
 - `area`：领域短标签，沿用既有标签优先（fluent / thesis / plugin-dev / monthly-check /
-  fluent 等），新领域才造新词。统计按 area 聚合，乱造词会稀释统计。
+  governance 等），新领域才造新词。统计按 area 聚合，乱造词会稀释统计。
 - `refs`：最多 5 条，格式 `路径:行号`。这是销账时复核的锚点，没有出处的条目
   在月度汇总里标 `[未溯源]`。
 - `summary` ≤300 字、`detail` ≤2000 字，超长会被截断——长分析放 detail，
@@ -57,6 +59,12 @@ resolve 备注里补充观察，不新增）。
 3. `dept_loop(action=query, status=open)` — medium/low 浏览一遍，顺手销已失效的。
 4. 跑 `dept-loop/build_dashboard.py` 出 HTML 面板（见该脚本头注释），连同
    stats 文本一起进月度报告。
+5. **环境复盘议程**（2026-12-19 吸收自 mattpocock retro）：复盘对象是**环境**
+   （改规则/加检查器让下轮不再犯），不是当事人。按七类扫一遍——导航 / 自动检查 /
+   编码标准 / 全局 AGENTS / 工具经济 / no-ops（不改任何行为的指令，删）/ 信息可达；
+   机械性错误优先固化成确定性检查器（"Default to building the check over writing
+   the rule"）；**没有任何护栏产出本身就是一条发现**，照样记 gap
+   （"A repo with no guardrail is itself a finding"，缩引自 retro 原句）。
 
 ## 五、销账纪律（resolve）
 
